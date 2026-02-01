@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Study Planner</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- AUTH SCREEN (Sign in / Sign up) -->
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <h2>Welcome to AI Study Planner</h2>
+      <p class="auth-subtitle">Sign in or create a free account to start planning your studies.</p>
+
+      <div class="auth-tabs">
+        <button id="tabLogin" class="auth-tab active">Sign in</button>
+        <button id="tabSignup" class="auth-tab">Sign up</button>
+      </div>
+
+      <!-- Sign in -->
+      <form id="loginForm" class="auth-form">
+        <div class="field">
+          <label>Username</label>
+          <input id="loginUsername" required placeholder="e.g. hasnain123" />
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input id="loginPassword" type="password" required placeholder="Enter password" />
+        </div>
+        <button class="primary-btn auth-btn" type="submit">Sign in</button>
+        <div id="loginMsg" class="auth-message"></div>
+      </form>
+
+      <!-- Sign up -->
+      <form id="signupForm" class="auth-form hidden">
+        <div class="field">
+          <label>Choose username</label>
+          <input id="signupUsername" required placeholder="e.g. hasnain123" />
+        </div>
+        <div class="field">
+          <label>Choose password</label>
+          <input id="signupPassword" type="password" required placeholder="Min 4 characters" />
+        </div>
+        <button class="primary-btn auth-btn" type="submit">Create account</button>
+        <div id="signupMsg" class="auth-message"></div>
+      </form>
+
+      <p class="auth-note">* This login is only for project/demo purpose (data stored in browser localStorage).</p>
+    </div>
+  </div>
+
+  <!-- MAIN APP (hidden until login) -->
+  <div class="app" id="appRoot">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div>
+        <h1>AI Study Planner</h1>
+        <p class="subtitle">Smart day-wise planning with progress tracking</p>
+      </div>
+      <div class="topbar-actions">
+        <button id="themeToggle" class="ghost-btn">Dark mode</button>
+        <button id="logoutBtn" class="ghost-btn danger-outline">Logout</button>
+        <button id="clearAllBtn" class="ghost-btn danger-outline">Clear Data</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- LEFT SIDE = FORM + PLAN + PROGRESS -->
+      <section class="card">
+        <h2>Create / Update Plan</h2>
+        <div class="form-row">
+          <div class="field">
+            <label>Subject</label>
+            <input id="subject" placeholder="e.g. Math, DBMS" />
+          </div>
+
+          <div class="field">
+            <label>Difficulty</label>
+            <select id="difficulty">
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Total Chapters</label>
+            <input id="chapters" type="number" min="1" placeholder="e.g. 12" />
+          </div>
+        </div>
+
+        <button id="generateBtn" class="primary-btn">Generate Study Plan</button>
+
+        <div id="message" class="message"></div>
+
+        <!-- Progress -->
+        <div class="progress-box">
+          <div class="progress-header">
+            <span>Plan Progress</span>
+            <span id="progressText">0% • 0 / 0 tasks</span>
+          </div>
+          <div class="progress-bar">
+            <div id="progressFill"></div>
+          </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="summary-box">
+          <div><span class="summary-label">Total days:</span> <span id="summaryDays">0</span></div>
+          <div><span class="summary-label">Total tasks:</span> <span id="summaryTasks">0</span></div>
+          <div><span class="summary-label">Estimated study time:</span>
+            <span id="summaryMinutes">0 min</span>
+          </div>
+        </div>
+
+        <!-- Generated plan -->
+        <div class="focus-row">
+          <h3>Day-wise Plan</h3>
+          <div class="focus-controls">
+            <label for="focusDay">Focus day:</label>
+            <select id="focusDay"></select>
+            <button id="clearFocus" class="ghost-btn tiny">Show all</button>
+          </div>
+        </div>
+        <div id="planList" class="plan-list"></div>
+      </section>
+
+      <!-- RIGHT SIDE = TIMER + SUMMARY -->
+      <section class="card">
+        <h2>Focus Timer</h2>
+        <p class="small-muted">
+          Use a Pomodoro-style timer to focus while studying each task.
+        </p>
+
+        <div class="timer-wrapper">
+          <div id="timeDisplay" class="timer-display">25:00</div>
+
+          <div class="timer-controls">
+            <button id="startTimer" class="primary-btn">Start</button>
+            <button id="pauseTimer" class="ghost-btn">Pause</button>
+            <button id="resetTimer" class="ghost-btn">Reset</button>
+          </div>
+
+          <div class="field" style="margin-top: 12px;">
+            <label>Session length (minutes)</label>
+            <select id="sessionLength">
+              <option value="25">25 (Default)</option>
+              <option value="30">30</option>
+              <option value="45">45</option>
+              <option value="60">60</option>
+            </select>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <h3>Study Summary</h3>
+        <ul class="tips">
+          <li>Generate a plan once, then tick tasks as you complete them.</li>
+          <li>Each timer session → focus on a single task only.</li>
+          <li>Try to reach at least <b>80% completion</b> before revision.</li>
+        </ul>
+
+        <div class="meta-box">
+          <p><b>Saved locally:</b> Your plan & progress are saved in browser
+            <code>localStorage</code>, so they remain even after refresh.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
